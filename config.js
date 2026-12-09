@@ -16,5 +16,12 @@ window.APP_CONFIG = {
   questionSeconds: 180,
 
   // 한 번에 보여 줄 추천 도서 수
-  maxBooks: 6
+  maxBooks: 6,
+
+  // 복사·붙여넣기 막기 (true: 막기 / false: 허용)
+  //  - 학생이 쓰는 칸에 붙여넣기·끌어다 놓기 금지
+  //  - 화면 글(성취기준, 사료, 질문 등) 복사·잘라내기 금지
+  //  - 마우스 오른쪽 메뉴 금지
+  //  - 도서 검색창은 예외(붙여넣기 허용)
+  blockCopyPaste: true
 };

@@ -167,6 +167,17 @@ textarea.field { resize: vertical; }
 .book .why { margin: 0; font-size: 13px; color: var(--blue); }
 mark { background: #FFE7A8; padding: 0 2px; border-radius: 2px; }
 
+/* 복사 막기: 화면 글은 드래그 선택이 안 되게, 입력 칸은 그대로 */
+.guarded .top, .guarded .nav, .guarded main { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.guarded .field { -webkit-user-select: text; user-select: text; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+  background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 10px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  max-width: calc(100% - 32px); z-index: 10;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 .foot { max-width: 1280px; margin: 0 auto; padding: 0 32px 40px; font-size: 13px; color: var(--muted); }
 
 @media (max-width: 640px) {

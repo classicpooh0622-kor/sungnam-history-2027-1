@@ -258,7 +258,7 @@
       $('copyMsg').textContent = '복사했어요. 클래스룸의 내 기록 문서 이번 차시 표에 붙여 넣으세요.';
     } catch (e) {
       // 클립보드가 막힌 환경: 직접 복사할 수 있게 보여 줌
-      const ta = el('textarea', { class: 'field', rows: '8', 'aria-label': '복사할 내용' });
+      const ta = el('textarea', { class: 'field', rows: '8', 'aria-label': '복사할 내용', 'data-allow-copy': '', readonly: '' });
       ta.value = text;
       const msg = $('copyMsg'); clear(msg);
       msg.appendChild(document.createTextNode('자동 복사가 막혀 있어요. 아래 내용을 길게 눌러 복사하세요.'));
@@ -424,5 +424,73 @@
     document.querySelectorAll('main section').forEach((s) => io.observe(s));
   }
 
+  // ── 복사·붙여넣기 막기 ──────────────────────
+  // 학생이 직접 쓰는 칸: 붙여넣기·끌어다 놓기 금지
+  const WRITE_FIELDS = 'textarea.field, input.field:not([type="search"])';
+  // 예외: 붙여넣기를 허용할 칸 (검색창, 복사용 임시 칸)
+  const isAllowed = (node) => !!(node && node.closest && node.closest('[data-allow-copy], input[type="search"]'));
+
+  let toastTimer = null;
+  function toast(msg) {
+    let t = document.getElementById('guardToast');
+    if (!t) {
+      t = el('div', { id: 'guardToast', class: 'toast', role: 'status', 'aria-live': 'polite' });
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function setupGuard() {
+    if (!CFG.blockCopyPaste) return;
+    document.body.classList.add('guarded');
+
+    // 붙여넣기 (Ctrl+V, Shift+Insert, 오른쪽 메뉴, 휴대폰 길게 눌러 붙여넣기 모두 이 이벤트로 들어옴)
+    document.addEventListener('paste', (e) => {
+      if (isAllowed(e.target)) return;
+      e.preventDefault();
+      toast('이 칸에는 붙여넣기를 할 수 없어요. 직접 생각해서 써 보세요.');
+    }, true);
+
+    // 일부 브라우저·키보드 앱의 붙여넣기 경로까지 차단
+    document.addEventListener('beforeinput', (e) => {
+      if (isAllowed(e.target)) return;
+      if (/^insertFrom(Paste|Drop|Yank|PasteAsQuotation)$/.test(e.inputType || '')) {
+        e.preventDefault();
+        toast('이 칸에는 붙여넣기를 할 수 없어요. 직접 생각해서 써 보세요.');
+      }
+    }, true);
+
+    // 글자를 끌어다 놓기
+    document.addEventListener('drop', (e) => {
+      if (isAllowed(e.target)) return;
+      if (e.target.closest && e.target.closest(WRITE_FIELDS)) {
+        e.preventDefault();
+        toast('끌어다 놓기는 할 수 없어요.');
+      }
+    }, true);
+    document.addEventListener('dragstart', (e) => {
+      if (!isAllowed(e.target)) e.preventDefault();
+    }, true);
+
+    // 복사·잘라내기 (화면 글, 학생 칸 모두)
+    ['copy', 'cut'].forEach((type) => {
+      document.addEventListener(type, (e) => {
+        if (isAllowed(e.target)) return;
+        e.preventDefault();
+        toast('복사는 할 수 없어요. 기록 문서용 내용은 6단계의 복사 버튼을 쓰세요.');
+      }, true);
+    });
+
+    // 마우스 오른쪽 메뉴
+    document.addEventListener('contextmenu', (e) => {
+      if (isAllowed(e.target)) return;
+      e.preventDefault();
+    }, true);
+  }
+
+  setupGuard();
   init();
 })();
