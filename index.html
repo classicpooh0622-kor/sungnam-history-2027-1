@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>역사 탐구 수업</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <span id="unitPath" class="top-sub">단원을 불러오는 중…</span>
+      <h1 id="unitTitle">역사 탐구 수업</h1>
+    </div>
+    <label class="unit-pick">
+      <span class="sr-only">단원 선택</span>
+      <select id="unitSelect" aria-label="단원 선택"></select>
+    </label>
+  </header>
+
+  <div class="layout">
+    <nav class="nav" aria-label="수업 단계">
+      <span class="nav-title">오늘의 탐구 흐름</span>
+      <a href="#s1" data-step="1"><span class="mark">○</span>1. 성취기준</a>
+      <a href="#s2" data-step="2"><span class="mark">○</span>2. 나의 탐구 질문</a>
+      <a href="#s3" data-step="3"><span class="mark">○</span>3. 핵심 내용 정리</a>
+      <a href="#s4" data-step="4"><span class="mark">○</span>4. 사료 탐구</a>
+      <a href="#s5" data-step="5"><span class="mark">○</span>5. 용어 해설집</a>
+      <a href="#s6" data-step="6"><span class="mark">○</span>6. 질문에 답하기</a>
+      <a href="#s7" data-step="7"><span class="mark">○</span>7. 활동지 · 도서 추천</a>
+    </nav>
+
+    <main>
+      <!-- 1 성취기준 -->
+      <section id="s1" class="card accent-top">
+        <div class="head"><span class="num">1</span><h2>이번 단원의 성취기준</h2></div>
+        <p id="standard" class="standard"></p>
+        <p id="standardNote" class="muted"></p>
+        <div id="concepts" class="chips"></div>
+      </section>
+
+      <!-- 2 탐구 질문 -->
+      <section id="s2" class="card">
+        <div class="head between">
+          <div class="head"><span class="num">2</span><h2>성취기준을 보고, 오늘 탐구할 질문 만들기</h2></div>
+          <div class="timer" aria-live="polite">
+            <span class="timer-label">남은 시간</span>
+            <span id="timerText" class="timer-text">03:00</span>
+            <button id="timerBtn" class="btn small" type="button">시작</button>
+          </div>
+        </div>
+        <p id="starters" class="muted"></p>
+        <label for="myQuestion" class="label">나의 탐구 질문</label>
+        <textarea id="myQuestion" class="field" rows="2" placeholder="예) 왜 ~했을까? / ~와 ~는 어떻게 달랐을까?"></textarea>
+        <p class="saved muted" id="qSaved"></p>
+      </section>
+
+      <!-- 3 핵심 내용 -->
+      <section id="s3" class="card">
+        <div class="head between">
+          <div class="head"><span class="num">3</span><h2>교과서 핵심 내용 정리</h2></div>
+          <a id="worksheetLink" class="btn2" target="_blank" rel="noopener" hidden>학습지 열기</a>
+        </div>
+        <div id="summary" class="grid3"></div>
+      </section>
+
+      <!-- 4 사료 -->
+      <section id="s4" class="card">
+        <div class="head"><span class="num">4</span><h2>사료 탐구</h2></div>
+        <div id="sources" class="stack"></div>
+      </section>
+
+      <!-- 5 용어 -->
+      <section id="s5" class="card">
+        <div class="head"><span class="num">5</span><h2>용어 해설집</h2></div>
+        <label for="termSearch" class="label">모르는 용어 검색</label>
+        <input id="termSearch" class="field" type="search" placeholder="용어를 입력하세요">
+        <div id="terms" class="grid3"></div>
+        <p id="termEmpty" class="muted" hidden>찾는 용어가 없어요. 교과서 색인이나 선생님께 물어보세요.</p>
+      </section>
+
+      <!-- 6 답하기 -->
+      <section id="s6" class="card accent-top orange">
+        <div class="head"><span class="num orange">6</span><h2>나의 탐구 질문에 답하기</h2></div>
+        <div class="my-q">
+          <span class="my-q-label">2단계에서 만든 질문</span>
+          <p id="myQuestionEcho">아직 질문을 쓰지 않았어요. 2단계로 돌아가 질문을 먼저 만들어 보세요.</p>
+        </div>
+        <label for="myAnswer" class="label">나의 답</label>
+        <textarea id="myAnswer" class="field" rows="5" placeholder="주장 → 근거(사료·용어) → 결론 순서로 정리해 보세요"></textarea>
+        <fieldset class="evidence">
+          <legend>근거로 쓴 자료 (여러 개 고를 수 있어요)</legend>
+          <div id="evidence" class="chips"></div>
+        </fieldset>
+        <div class="row-end">
+          <button id="copyBtn" class="btn orange" type="button">내 기록 문서에 붙여넣을 내용 복사</button>
+        </div>
+        <p id="copyMsg" class="muted" aria-live="polite"></p>
+      </section>
+
+      <!-- 7 활동지 + 도서 -->
+      <section id="s7" class="card">
+        <div class="head"><span class="num">7</span><h2>활동지 · 더 읽어 볼 책</h2></div>
+        <div class="box">
+          <strong id="activityTitle">단원 활동지</strong>
+          <p id="activityText"></p>
+        </div>
+        <label for="bookQuery" class="label">탐구하고 싶은 주제나 키워드를 입력하면 우리 학교 도서관 책을 추천해 줘요</label>
+        <form id="bookForm" class="search-row">
+          <input id="bookQuery" class="field" type="search" placeholder="예) 민족 자결, 식민지 독립운동">
+          <button class="btn" type="submit">책 찾기</button>
+        </form>
+        <p id="bookStatus" class="muted" aria-live="polite"></p>
+        <div id="books" class="grid2"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="foot">
+    입력한 내용은 이 기기의 브라우저에만 임시 저장됩니다. 수업이 끝나면 꼭 클래스룸의 내 기록 문서에 붙여 넣으세요.
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
